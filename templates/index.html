@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Prediction</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+        }
+
+        body {
+
+            background: #f6f8fb;
+
+        }
+
+        header {
+
+            height: 100vh;
+
+            background: url("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+
+            background-position: center;
+
+        }
+
+        .overlay {
+
+            background: rgba(0, 0, 0, .65);
+
+            height: 100%;
+
+        }
+
+        nav {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 20px 8%;
+
+        }
+
+        nav h2 {
+
+            color: white;
+
+            font-size: 30px;
+
+        }
+
+        nav ul {
+
+            display: flex;
+
+            list-style: none;
+
+            gap: 30px;
+
+        }
+
+        nav ul li a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 500;
+
+            transition: .3s;
+
+        }
+
+        nav ul li a:hover {
+
+            color: #00d4ff;
+
+        }
+
+        .hero {
+
+            height: 80vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+            color: white;
+
+        }
+
+        .hero h1 {
+
+            font-size: 60px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .hero p {
+
+            font-size: 20px;
+
+            margin-bottom: 30px;
+
+        }
+
+        .btn {
+
+            padding: 15px 35px;
+
+            background: #00c3ff;
+
+            text-decoration: none;
+
+            color: white;
+
+            border-radius: 50px;
+
+            font-size: 18px;
+
+            transition: .4s;
+
+        }
+
+        .btn:hover {
+
+            background: #008cff;
+
+        }
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 30px;
+
+            padding: 80px 10%;
+
+        }
+
+        .card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+
+            transition: .4s;
+
+        }
+
+        .card:hover {
+
+            transform: translateY(-10px);
+
+        }
+
+        .prediction {
+
+            padding: 80px 10%;
+
+            text-align: center;
+
+        }
+
+        .prediction h2 {
+
+            font-size: 40px;
+
+            margin-bottom: 40px;
+
+        }
+
+        .input-group {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+
+        }
+
+        .input-group div {
+
+            display: flex;
+
+            flex-direction: column;
+
+            text-align: left;
+
+        }
+
+        label {
+
+            margin-bottom: 10px;
+
+            font-weight: 600;
+
+        }
+
+        input,
+        select {
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            border: 1px solid #ddd;
+
+            font-size: 16px;
+
+            outline: none;
+
+        }
+
+        input:focus {
+
+            border-color: #00b4ff;
+
+        }
+
+        .predict-btn {
+
+            margin-top: 40px;
+
+            padding: 16px 45px;
+
+            border: none;
+
+            background: #0d6efd;
+
+            color: white;
+
+            font-size: 20px;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            transition: .4s;
+
+        }
+
+        .predict-btn:hover {
+
+            background: #0056d2;
+
+        }
+
+        .loader {
+
+            margin: 40px auto;
+
+            width: 70px;
+
+            height: 70px;
+
+            border: 8px solid #ddd;
+
+            border-top: 8px solid #0d6efd;
+
+            border-radius: 50%;
+
+            animation: spin 1s linear infinite;
+
+            display: none;
+
+        }
+
+        @keyframes spin {
+
+            100% {
+
+                transform: rotate(360deg);
+
+            }
+
+        }
+
+        .result {
+
+            margin-top: 50px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+
+            display: inline-block;
+
+        }
+
+        .result h1 {
+
+            margin: 20px 0;
+
+            font-size: 48px;
+
+            color: #0d6efd;
+
+        }
+
+        footer {
+
+            background: #111;
+
+            color: white;
+
+            padding: 25px;
+
+            text-align: center;
+
+            margin-top: 80px;
+
+        }
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+
+                font-size: 38px;
+
+            }
+
+            nav {
+
+                flex-direction: column;
+
+                gap: 20px;
+
+            }
+
+            nav ul {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+        }
+
+
+        .prediction-section {
+            padding: 60px 8%;
+            background: #f5f7fb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #0d6efd;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: .3s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 8px rgba(13, 110, 253, .2);
+        }
+
+        .predict-btn {
+            grid-column: 1/-1;
+            width: 250px;
+            justify-self: center;
+            padding: 15px;
+            border: none;
+            border-radius: 40px;
+            background: #0d6efd;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .predict-btn:hover {
+            background: #084dbb;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="overlay">
+
+            <nav>
+
+                <h2>🏡 House Price Predictor</h2>
+
+                <ul>
+
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Prediction</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+
+                </ul>
+
+            </nav>
+
+            <div class="hero">
+
+                <h1>Predict Your Dream Home Price</h1>
+
+                <p>
+                    Machine Learning Based House Price Prediction System
+                </p>
+
+                <a href="#predict" class="btn">
+                    Predict Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <section class="features">
+
+        <div class="card">
+            <h3>📈 Accurate Prediction</h3>
+            <p>Powered by Machine Learning algorithms.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Fast Result</h3>
+            <p>Predict house prices within seconds.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏘 Real Estate Ready</h3>
+            <p>Supports modern housing datasets.</p>
+        </div>
+
+    </section>
+
+    <section id="predict" class="prediction">
+
+        <h2>House Information</h2>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <!-- Number of Bedrooms -->
+            <div class="form-group">
+                <label>Number of BHK</label>
+                <input type="number" name="num_bhk" min="1" max="15" placeholder="Example: 3" required>
+            </div>
+
+            <!-- Carpet Area -->
+            <div class="form-group">
+                <label>Carpet Area (sq.ft.)</label>
+                <input type="number" name="carpet_area" placeholder="Example: 1200" required>
+            </div>
+
+            <!-- Floor -->
+            <div class="form-group">
+                <label>Floor Number</label>
+                <input type="number" name="Floor" min="0" placeholder="Example: 5" required>
+            </div>
+
+            <!-- Bathroom -->
+            <div class="form-group">
+                <label>Bathrooms</label>
+                <input type="number" name="bathroom" min="1" placeholder="Example: 2" required>
+            </div>
+
+            <!-- Balcony -->
+            <div class="form-group">
+                <label>Balcony</label>
+                <input type="number" name="balcony" min="0" placeholder="Example: 2" required>
+            </div>
+
+            <!-- Status -->
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="0">Not Ready to Move</option>
+                    <option value="1">Ready to Move</option>
+                </select>
+            </div>
+
+            <!-- Transaction -->
+            <div class="form-group">
+                <label>Transaction Type</label>
+                <select name="transaction" required>
+                    <option value="0">New Property</option>
+                    <option value="1">Other</option>
+                    <option value="2">Rent / Lease</option>
+                    <option value="3">Resale</option>
+                </select>
+            </div>
+
+            <!-- Furnishing -->
+            <div class="form-group">
+                <label>Furnishing</label>
+                <select name="furnishing" required>
+                    <option value="0">Furnished</option>
+                    <option value="1">Semi-Furnished</option>
+                    <option value="2">Unfurnished</option>
+                </select>
+            </div>
+
+            <!-- Facing -->
+            <div class="form-group">
+                <label>Facing</label>
+                <select name="facing" required>
+                    <option value="0">East</option>
+                    <option value="1">North</option>
+                    <option value="2">North-East</option>
+                    <option value="3">North-West</option>
+                    <option value="4">South</option>
+                    <option value="5">South-East</option>
+                    <option value="6">South-West</option>
+                    <option value="7">West</option>
+                </select>
+            </div>
+
+            <!-- Ownership -->
+            <div class="form-group">
+                <label>Ownership</label>
+                <select name="ownership" required>
+                    <option value="0">Co-operative Society</option>
+                    <option value="1">Freehold</option>
+                    <option value="2">Leasehold</option>
+                    <option value="3">Power Of Attorney</option>
+                </select>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label>Location</label>
+
+                <select name="location" required>
+
+                    <option value="0">Agra</option>
+                    <option value="1">Ahmadnagar</option>
+                    <option value="2">Ahmedabad</option>
+                    <option value="3">Allahabad</option>
+                    <option value="4">Aurangabad</option>
+                    <option value="5">Badlapur</option>
+                    <option value="6">Bangalore</option>
+                    <option value="7">Belgaum</option>
+                    <option value="8">Bhiwadi</option>
+                    <option value="9">Bhiwandi</option>
+                    <option value="10">Bhopal</option>
+                    <option value="11">Bhubaneswar</option>
+                    <option value="12">Chandigarh</option>
+                    <option value="13">Chennai</option>
+                    <option value="14">Coimbatore</option>
+                    <option value="15">Dehradun</option>
+                    <option value="16">Durgapur</option>
+                    <option value="17">Ernakulam</option>
+                    <option value="18">Faridabad</option>
+                    <option value="19">Ghaziabad</option>
+                    <option value="20">Goa</option>
+                    <option value="21">Greater Noida</option>
+                    <option value="22">Guntur</option>
+                    <option value="23">Gurgaon</option>
+                    <option value="24">Guwahati</option>
+                    <option value="25">Gwalior</option>
+                    <option value="26">Haridwar</option>
+                    <option value="27">Hyderabad</option>
+                    <option value="28">Indore</option>
+                    <option value="29">Jabalpur</option>
+                    <option value="30">Jaipur</option>
+                    <option value="31">Jamshedpur</option>
+                    <option value="32">Jodhpur</option>
+                    <option value="33">Kalyan</option>
+                    <option value="34">Kanpur</option>
+                    <option value="35">Kochi</option>
+                    <option value="36">Kolkata</option>
+                    <option value="37">Kozhikode</option>
+                    <option value="38">Lucknow</option>
+                    <option value="39">Ludhiana</option>
+                    <option value="40">Madurai</option>
+                    <option value="41">Mangalore</option>
+                    <option value="42">Mohali</option>
+                    <option value="43">Mumbai</option>
+                    <option value="44">Mysore</option>
+                    <option value="45">Nagpur</option>
+                    <option value="46">Nashik</option>
+                    <option value="47">Navi Mumbai</option>
+                    <option value="48">Navsari</option>
+                    <option value="49">Nellore</option>
+                    <option value="50">New Delhi</option>
+                    <option value="51">Noida</option>
+                    <option value="52">Palakkad</option>
+                    <option value="53">Palghar</option>
+                    <option value="54">Panchkula</option>
+                    <option value="55">Patna</option>
+                    <option value="56">Pondicherry</option>
+                    <option value="57">Pune</option>
+                    <option value="58">Raipur</option>
+                    <option value="59">Rajahmundry</option>
+                    <option value="60">Ranchi</option>
+                    <option value="61">Satara</option>
+                    <option value="62">Shimla</option>
+                    <option value="63">Siliguri</option>
+                    <option value="64">Solapur</option>
+                    <option value="65">Sonipat</option>
+                    <option value="66">Surat</option>
+                    <option value="67">Thane</option>
+                    <option value="68">Thrissur</option>
+                    <option value="69">Tirupati</option>
+                    <option value="70">Trichy</option>
+                    <option value="71">Trivandrum</option>
+                    <option value="72">Udaipur</option>
+                    <option value="73">Udupi</option>
+                    <option value="74">Vadodara</option>
+                    <option value="75">Vapi</option>
+                    <option value="76">Varanasi</option>
+                    <option value="77">Vijayawada</option>
+                    <option value="78">Visakhapatnam</option>
+                    <option value="79">Vrindavan</option>
+                    <option value="80">Zirakpur</option>
+
+                </select>
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Predict House Price
+            </button>
+
+        </form>
+
+        <div class="loader"></div>
+
+        <div class="result">
+
+            <h2>Predicted Price</h2>
+
+            {% if prediction %}
+                <h1>₹ {{ prediction }}</h1>
+            {% else %}
+                <h1>----.--</h1>
+            {% endif %}
+
+            <p>Estimated Market Value</p>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>
+
+            © 2026 House Price Prediction | Machine Learning Project
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
